@@ -1,0 +1,206 @@
+/* ==========================================================================
+   MOTHER CHURCH
+   ========================================================================== */
+.mother-church {
+  background: linear-gradient(155deg, var(--color-green-deep), var(--color-green));
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 5vw, 4rem);
+  color: #fff;
+  overflow: hidden;
+}
+.mother-church .two-col { align-items: center; }
+.mother-church h2, .mother-church h3 { color: #fff; }
+.mother-church .eyebrow { color: var(--color-gold-light); }
+.mother-church .eyebrow::before { background: var(--color-gold-light); }
+.mother-church p { color: rgba(255,255,255,0.82); }
+.mother-church .ph-media {
+  border-color: rgba(255,255,255,0.25);
+  background: radial-gradient(120% 120% at 15% 10%, rgba(216,182,103,0.22), transparent 55%), rgba(255,255,255,0.06);
+}
+.mother-church .ph-media__label { color: #fff; opacity: 0.75; }
+.mother-detail { display: flex; gap: 0.8rem; margin-bottom: 0.9rem; align-items: flex-start; }
+.mother-detail__icon { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; }
+.mother-detail strong { display: block; color: #fff; font-size: 0.95rem; }
+.mother-detail span { color: rgba(255,255,255,0.75); font-size: 0.9rem; }
+
+/* ==========================================================================
+   DAUGHTER CHURCHES — interactive map
+   ========================================================================== */
+.map-panel {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: linear-gradient(160deg, var(--color-green-tint), var(--color-bg-alt));
+}
+
+.map-panel__stat-bar {
+  display: flex;
+  gap: var(--space-lg);
+  padding: 1.2rem clamp(1.25rem, 4vw, 2rem);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+.map-stat strong { display: block; font-family: var(--font-display); font-size: 1.8rem; color: var(--color-green-deep); line-height: 1; }
+.map-stat span { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-faint); }
+
+.map-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/8.2;
+}
+
+.map-wrap svg { width: 100%; height: 100%; display: block; }
+.map-wrap .map-land { fill: var(--color-bg); stroke: var(--color-line); stroke-width: 0.6; }
+
+.map-pin {
+  cursor: pointer;
+  transform-origin: center;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.map-pin:hover, .map-pin:focus-visible { transform: scale(1.25); outline: none; }
+.map-pin circle.map-pin__core { fill: var(--color-gold); stroke: #fff; stroke-width: 1.5; }
+.map-pin.is-mother circle.map-pin__core { fill: var(--color-red); r: 8; }
+.map-pin circle.map-pin__pulse { fill: none; stroke: var(--color-gold); stroke-width: 1.5; opacity: 0.55; animation: pinpulse 2.6s ease-out infinite; }
+.map-pin.is-mother circle.map-pin__pulse { stroke: var(--color-red); }
+
+@keyframes pinpulse {
+  0% { r: 6; opacity: 0.6; }
+  100% { r: 16; opacity: 0; }
+}
+
+.map-legend {
+  display: flex; gap: 1.5rem; flex-wrap: wrap;
+  padding: 1rem clamp(1.25rem, 4vw, 2rem) 1.4rem;
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+}
+.map-legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.map-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.map-legend i.dot-mother { background: var(--color-red); }
+.map-legend i.dot-daughter { background: var(--color-gold); }
+
+/* Map info card (popover) */
+.map-card {
+  position: absolute;
+  width: min(300px, 84vw);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--color-line);
+  padding: 1rem;
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all var(--dur-fast) var(--ease);
+}
+.map-card.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+.map-card__media { aspect-ratio: 16/9; margin-bottom: 0.75rem; border-radius: var(--radius-sm); }
+.map-card h5 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+.map-card__meta { font-size: 0.82rem; color: var(--color-ink-faint); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem; }
+.map-card p { font-size: 0.86rem; margin-bottom: 0.75rem; }
+.map-card__close {
+  position: absolute; top: 0.6rem; right: 0.6rem;
+  width: 26px; height: 26px; border-radius: 50%;
+  border: none; background: var(--color-bg-alt); color: var(--color-ink-soft);
+  display: flex; align-items: center; justify-content: center;
+}
+
+@media (max-width: 700px) {
+  .map-panel__stat-bar { gap: var(--space-md); flex-wrap: wrap; }
+}
+
+/* ==========================================================================
+   GALLERY — masonry
+   ========================================================================== */
+.masonry {
+  columns: 4 220px;
+  column-gap: var(--space-sm);
+}
+.masonry__item {
+  break-inside: avoid;
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  cursor: zoom-in;
+}
+.masonry__item .ph-media { border-radius: 0; aspect-ratio: auto; }
+.masonry__item:nth-child(3n) .ph-media { aspect-ratio: 3/4; }
+.masonry__item:nth-child(4n) .ph-media { aspect-ratio: 1/1; }
+.masonry__item:nth-child(5n) .ph-media { aspect-ratio: 4/5; }
+
+.masonry__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(22,54,42,0.75), transparent 55%);
+  display: flex; align-items: flex-end; padding: 0.9rem;
+  opacity: 0; transition: opacity var(--dur-fast) var(--ease);
+  color: #fff; font-size: 0.85rem; font-weight: 600;
+}
+.masonry__item:hover .masonry__overlay { opacity: 1; }
+.masonry__item:hover .ph-media { transform: scale(1.04); }
+.masonry__item .ph-media { transition: transform var(--dur-med) var(--ease); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(20,22,18,0.92);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transition: opacity var(--dur-fast) var(--ease);
+  padding: 2rem;
+}
+.lightbox.is-open { opacity: 1; visibility: visible; }
+.lightbox__frame { width: min(720px, 90vw); }
+.lightbox__frame .ph-media { aspect-ratio: 4/3; }
+.lightbox__close, .lightbox__prev, .lightbox__next {
+  position: absolute; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+  color: #fff; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+}
+.lightbox__close { top: 1.5rem; right: 1.5rem; }
+.lightbox__prev { left: 1.5rem; top: 50%; transform: translateY(-50%); }
+.lightbox__next { right: 1.5rem; top: 50%; transform: translateY(-50%); }
+
+/* ==========================================================================
+   SERMONS
+   ========================================================================== */
+.sermon-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.sermon-card__media { border-radius: 0; aspect-ratio: 16/10; position: relative; }
+.sermon-card__play {
+  position: absolute; inset: 0; margin: auto; width: 54px; height: 54px;
+  background: rgba(255,255,255,0.92); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: var(--color-green-deep);
+}
+.sermon-card__body { padding: var(--space-md); }
+.sermon-card__meta { display: flex; gap: 0.9rem; font-size: 0.82rem; color: var(--color-ink-faint); margin-bottom: 0.6rem; }
+.sermon-card h4 { font-size: 1.15rem; margin-bottom: 0.7rem; }
+
+/* ==========================================================================
+   EVENTS
+   ========================================================================== */
+.event-card {
+  display: flex;
+  gap: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+.event-card__date {
+  flex-shrink: 0;
+  width: 72px; height: 72px;
+  border-radius: var(--radius-sm);
+  background: var(--color-green-tint);
+  color: var(--color-green-deep);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+}
+.event-card__date strong { font-size: 1.5rem; line-height: 1; }
+.event-card__date span { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.event-card h4 { font-size: 1.15rem; margin-bottom: 0.35rem; }
+.event-card__loc { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--color-ink-faint); margin-top: 0.5rem; }

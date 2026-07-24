@@ -1,0 +1,113 @@
+/* ==========================================================================
+   INTERNATIONAL COLLABORATION
+   ========================================================================== */
+.collab {
+  background: linear-gradient(155deg, var(--color-purple), #3A2450);
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 5vw, 4rem);
+  color: #fff;
+  text-align: center;
+}
+.collab h2 { color: #fff; }
+.collab .lede { color: rgba(255,255,255,0.82); margin-inline: auto; max-width: 640px; }
+.collab-tags { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin: var(--space-lg) 0; }
+.collab-tags span {
+  padding: 0.55rem 1.1rem; border-radius: var(--radius-pill);
+  border: 1px solid rgba(255,255,255,0.28); font-size: 0.88rem; color: rgba(255,255,255,0.92);
+}
+.collab__actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.collab .btn--gold { background: var(--color-gold); }
+
+/* ==========================================================================
+   TESTIMONIALS — slider
+   ========================================================================== */
+.testimonial-slider { position: relative; max-width: 760px; margin-inline: auto; }
+.testimonial-track { overflow: hidden; }
+.testimonial-slides { display: flex; transition: transform var(--dur-med) var(--ease); }
+.testimonial-slide { flex: 0 0 100%; padding: 0 0.5rem; }
+.testimonial-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  text-align: center;
+}
+.testimonial-card__quote-mark { font-family: var(--font-display); font-size: 3.5rem; color: var(--color-gold-light); line-height: 1; margin-bottom: 0.5rem; }
+.testimonial-card p { font-family: var(--font-display); font-size: 1.35rem; color: var(--color-ink); font-style: italic; margin-bottom: 1.4rem; }
+.testimonial-card__author { display: flex; align-items: center; justify-content: center; gap: 0.8rem; }
+.testimonial-card__avatar { width: 46px; height: 46px; border-radius: 50%; }
+.testimonial-card__author strong { display: block; font-size: 0.92rem; }
+.testimonial-card__author span { font-size: 0.8rem; color: var(--color-ink-faint); }
+
+.testimonial-controls { display: flex; align-items: center; justify-content: center; gap: 1.3rem; margin-top: var(--space-md); }
+.testimonial-arrow {
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--color-line);
+  background: var(--color-surface); display: flex; align-items: center; justify-content: center; color: var(--color-green);
+}
+.testimonial-dots { display: flex; gap: 0.5rem; }
+.testimonial-dots button { width: 8px; height: 8px; border-radius: 50%; background: var(--color-line); border: none; padding: 0; }
+.testimonial-dots button.is-active { background: var(--color-gold); width: 22px; border-radius: var(--radius-pill); transition: all var(--dur-fast) var(--ease); }
+
+/* ==========================================================================
+   FAQ — accordion
+   ========================================================================== */
+.faq-list { max-width: var(--container-narrow); margin-inline: auto; }
+.faq-item { border-bottom: 1px solid var(--color-line); }
+.faq-item__q {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.4rem 0; background: none; border: none; text-align: left;
+  font-family: var(--font-display); font-size: 1.15rem; color: var(--color-green-deep); font-weight: 600;
+}
+.faq-item__icon { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--color-gold); color: var(--color-gold);
+  display: flex; align-items: center; justify-content: center; transition: transform var(--dur-fast) var(--ease); }
+.faq-item[aria-expanded="true"] .faq-item__icon { transform: rotate(45deg); }
+.faq-item__a { max-height: 0; overflow: hidden; transition: max-height var(--dur-med) var(--ease); }
+.faq-item__a-inner { padding-bottom: 1.4rem; color: var(--color-ink-soft); max-width: 640px; }
+
+/* ==========================================================================
+   CONTACT
+   ========================================================================== */
+.contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+
+.contact-info-item { display: flex; gap: 0.9rem; margin-bottom: 1.4rem; }
+.contact-info-item__icon { flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; background: var(--color-green-tint); color: var(--color-green); display: flex; align-items: center; justify-content: center; }
+.contact-info-item strong { display: block; font-size: 0.95rem; }
+.contact-info-item span { font-size: 0.9rem; color: var(--color-ink-soft); }
+
+.contact-map { border-radius: var(--radius-md); margin-top: var(--space-md); aspect-ratio: 16/9; }
+
+.contact-form { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: var(--shadow-card); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+.field { margin-bottom: 1.1rem; }
+.field label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--color-ink); margin-bottom: 0.4rem; }
+.field input, .field textarea {
+  width: 100%; padding: 0.85rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--color-line);
+  background: var(--color-bg); font-family: var(--font-body); font-size: 0.96rem; color: var(--color-ink);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.field input:focus, .field textarea:focus { border-color: var(--color-gold); outline: none; }
+.field textarea { resize: vertical; min-height: 120px; }
+.form-note { font-size: 0.8rem; color: var(--color-ink-faint); margin-top: 0.8rem; }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer { background: var(--color-green-deep); color: rgba(255,255,255,0.85); padding-top: var(--space-xl); }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: var(--space-lg); padding-bottom: var(--space-lg); }
+@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+
+.footer-brand { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; color: #fff; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; }
+.site-footer p { color: rgba(255,255,255,0.65); font-size: 0.92rem; }
+.footer-col h5 { color: #fff; font-size: 1rem; margin-bottom: 1rem; font-family: var(--font-body); font-weight: 700; letter-spacing: 0.02em; }
+.footer-col li { margin-bottom: 0.65rem; }
+.footer-col a { color: rgba(255,255,255,0.72); font-size: 0.92rem; transition: color var(--dur-fast) var(--ease); }
+.footer-col a:hover { color: var(--color-gold-light); }
+
+.social-row { display: flex; gap: 0.7rem; margin-top: 1.2rem; }
+.social-row a { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; }
+.social-row a:hover { background: rgba(255,255,255,0.1); }
+
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.14); padding-block: 1.4rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; font-size: 0.82rem; color: rgba(255,255,255,0.6); }

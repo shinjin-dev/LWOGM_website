@@ -1,0 +1,83 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   --------------------------------------------------------------------------
+   Every color and type choice below is intentional and tied to the palette
+   philosophy in the project brief. Change values here to re-theme the
+   entire site consistently.
+   ========================================================================== */
+
+:root {
+  /* ---- Color: Ground ---------------------------------------------------- */
+  --color-bg:            #FAF8F2;   /* Ivory light — purity, openness   */
+  --color-bg-alt:        #F1ECDF;   /* Warm sand — alternate section bg */
+  --color-surface:       #FFFFFF;   /* Cards, elevated panels           */
+  --color-ink:           #1E211C;  /* Near-black warm — readability    */
+  --color-ink-soft:      #55584F;   /* Secondary text                   */
+  --color-ink-faint:     #8A8D82;   /* Tertiary text, captions          */
+  --color-line:          #E4DFD0;   /* Hairline borders/dividers        */
+
+  /* ---- Color: Meaning ---------------------------------------------------- */
+  --color-green:         #C8DC00;  /* Bright lime — LWOGM logo primary */
+  --color-green-deep:    #9DB100;
+  --color-green-light:   #E8F400;
+  --color-green-tint:    #F5FBD9;
+
+  --color-gold:          #E800A0;  /* Bright magenta — LWOGM accent    */
+  --color-gold-light:    #F54FD1;
+  --color-gold-tint:     #FCE8F5;
+
+  --color-purple:        #4A2E63;  /* Deep purple — logo element       */
+  --color-purple-tint:   #EFE9F2;
+
+  --color-red:           #DC143C;  /* Vivid crimson — logo cross       */
+  --color-red-tint:      #FDE8EC;
+
+  /* ---- Typography --------------------------------------------------------- */
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-body: "Source Sans 3", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --fs-eyebrow:   0.8rem;
+  --fs-body:      1.0625rem;
+  --fs-body-sm:   0.9375rem;
+  --fs-h5:        1.25rem;
+  --fs-h4:        1.75rem;
+  --fs-h3:        2.25rem;
+  --fs-h2:        clamp(2.25rem, 4vw, 3.25rem);
+  --fs-h1:        clamp(2.75rem, 6vw, 4.75rem);
+
+  --lh-tight: 1.15;
+  --lh-normal: 1.6;
+  --tracking-wide: 0.14em;
+
+  /* ---- Layout -------------------------------------------------------------- */
+  --container-max: 1200px;
+  --container-narrow: 760px;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.75rem;
+  --space-lg: 3rem;
+  --space-xl: 5rem;
+  --space-2xl: 8rem;
+
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 20px 50px -25px rgba(30, 33, 28, 0.25);
+  --shadow-card: 0 10px 30px -15px rgba(30, 33, 28, 0.18);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.25s;
+  --dur-med: 0.6s;
+  --dur-slow: 1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

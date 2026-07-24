@@ -1,0 +1,133 @@
+/* ==========================================================================
+   WELCOME
+   ========================================================================== */
+.welcome__media { border-radius: var(--radius-lg); }
+
+/* ==========================================================================
+   ABOUT — Mission / Vision / Values
+   ========================================================================== */
+.pillars {
+  margin-top: var(--space-lg);
+}
+.pillar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.pillar:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); }
+.pillar__icon {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--color-green-tint);
+  color: var(--color-green);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem;
+}
+.pillar h4 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+.pillar p { margin-bottom: 0; font-size: 0.96rem; }
+
+/* ==========================================================================
+   HISTORY — vertical storyboard timeline
+   ========================================================================== */
+.timeline {
+  position: relative;
+  max-width: 880px;
+  margin-inline: auto;
+  padding-top: var(--space-sm);
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 26px;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: repeating-linear-gradient(var(--color-gold-light), var(--color-gold-light) 6px, transparent 6px, transparent 12px);
+}
+
+@media (min-width: 760px) {
+  .timeline::before { left: 50%; margin-left: -1px; }
+}
+
+.timeline__item {
+  position: relative;
+  padding-left: 64px;
+  padding-bottom: var(--space-lg);
+}
+.timeline__item:last-child { padding-bottom: 0; }
+
+.timeline__dot {
+  position: absolute;
+  left: 12px; top: 4px;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 2px solid var(--color-gold);
+  color: var(--color-green-deep);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  z-index: 2;
+}
+
+.timeline__card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+}
+.timeline__year { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gold); font-weight: 700; margin-bottom: 0.35rem; }
+.timeline__card h4 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+.timeline__card p { margin-bottom: 0; }
+
+@media (min-width: 760px) {
+  .timeline__item { padding-left: 0; width: 50%; }
+  .timeline__item:nth-child(odd) { padding-right: 56px; text-align: right; }
+  .timeline__item:nth-child(even) { padding-left: 56px; margin-left: 50%; }
+  .timeline__item:nth-child(odd) .timeline__dot { left: auto; right: -15px; }
+  .timeline__item:nth-child(even) .timeline__dot { left: -15px; }
+}
+
+/* ==========================================================================
+   BELIEFS — elegant cards
+   ========================================================================== */
+.belief-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  text-align: center;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.belief-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); border-color: var(--color-gold-light); }
+.belief-card__icon {
+  width: 52px; height: 52px;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: var(--color-purple-tint);
+  color: var(--color-purple);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem;
+}
+.belief-card h4 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.belief-card p { font-size: 0.92rem; margin-bottom: 0; }
+
+/* ==========================================================================
+   MINISTRIES — grid cards
+   ========================================================================== */
+.ministry-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+.ministry-card__media { aspect-ratio: 5/4; border-radius: 0; border: none; }
+.ministry-card__body { padding: var(--space-md); }
+.ministry-card h4 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+.ministry-card p { font-size: 0.92rem; margin-bottom: 0.9rem; }
+.ministry-card .btn { font-size: 0.82rem; padding: 0.55rem 1.2rem; }
