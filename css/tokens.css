@@ -59,6 +59,18 @@
   --space-xl: 5rem;
   --space-2xl: 8rem;
 
+  /* ---- Responsive Breakpoints ---------------------------------------------- */
+  --bp-sm: 480px;   /* Small phones */
+  --bp-md: 768px;   /* Tablets */
+  --bp-lg: 1024px;  /* Large tablets/small laptops */
+  --bp-xl: 1400px;  /* Desktops */
+
+  /* ---- Touch/Mobile-Friendly -------------------------------------------------- */
+  --tap-target: 44px; /* Min 44x44px for touch targets */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
   --radius-sm: 6px;
   --radius-md: 14px;
   --radius-lg: 28px;

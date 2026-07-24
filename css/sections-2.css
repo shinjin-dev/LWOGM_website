@@ -36,13 +36,28 @@
 
 .map-panel__stat-bar {
   display: flex;
-  gap: var(--space-lg);
-  padding: 1.2rem clamp(1.25rem, 4vw, 2rem);
+  gap: clamp(1rem, 3vw, var(--space-lg));
+  padding: 1rem clamp(1rem, 3vw, 2rem);
   border-bottom: 1px solid var(--color-line);
   background: var(--color-surface);
+  flex-wrap: wrap;
+  justify-content: center;
 }
-.map-stat strong { display: block; font-family: var(--font-display); font-size: 1.8rem; color: var(--color-green-deep); line-height: 1; }
+
+@media (max-width: 768px) {
+  .map-panel__stat-bar { gap: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .map-panel__stat-bar { gap: 1.5rem; }
+}
+.map-stat strong { display: block; font-family: var(--font-display); font-size: clamp(1.4rem, 4vw, 1.8rem); color: var(--color-green-deep); line-height: 1; }
 .map-stat span { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-faint); }
+
+@media (max-width: 480px) {
+  .map-stat strong { font-size: 1.4rem; }
+  .map-stat span { font-size: 0.7rem; }
+}
 
 .map-wrap {
   position: relative;
